@@ -1,0 +1,1115 @@
+/* =========================================================
+   1. VARIÁVEIS DE COR E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+:root {
+  --cor-escura-base: rgb(24, 9, 9);      /* Fundo do topo, cards e rodapé */
+  --cor-fundo-pagina: rgb(44, 32, 32);   /* Fundo principal da página */
+  --cor-destaque: #ff7a7a;               /* Cor de destaque, botões e bordas */
+  --cor-creme: antiquewhite;             /* Textos claros e fundo de inputs */
+  --cor-preco: #4ade80;                  /* Verde para valores e descontos */
+  --largura-maxima: 1280px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--cor-fundo-pagina);
+}
+
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* =========================================================
+   2. CABEÇALHO FIXO (LOGO + BARRA DE PESQUISA + 3 BARRINHAS)
+   ========================================================= */
+#topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-escura-base);
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.topo-linha-principal {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 16px;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.logo img {
+  max-height: 48px;
+  width: auto;
+  display: block;
+}
+
+/* Barra de pesquisa central */
+.search-bar {
+  flex: 1;
+  max-width: 720px;
+  display: flex;
+  border: 2px solid var(--cor-destaque);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cor-creme);
+  height: 42px;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 0 14px;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: var(--cor-escura-base);
+}
+
+.search-bar button {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 0 22px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.search-bar button:hover {
+  filter: brightness(1.08);
+}
+
+/* Menu das 3 barrinhas */
+.menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.botao-menu {
+  background-color: transparent;
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.botao-menu img {
+  max-height: 30px;
+  width: auto;
+  display: block;
+}
+
+.menu-lista {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--cor-creme);
+  width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.45);
+  z-index: 1001;
+}
+
+.menu-lista a {
+  color: var(--cor-destaque);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(24, 9, 9, 0.08);
+}
+
+.menu-lista a:last-child {
+  border-bottom: none;
+}
+
+.menu-lista a:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-creme);
+}
+
+/* Abre o menu suspenso ao passar o mouse */
+.menu:hover .menu-lista {
+  display: block;
+}
+/* =========================================================
+   3. CONTEÚDO PRINCIPAL E ATALHOS CIRCULARES
+   ========================================================= */
+.conteudo-principal {
+  padding-top: 85px; /* Compensa a altura do cabeçalho fixo */
+}
+
+.quick-circles {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 28px 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.circle-item {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-creme);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.circle-item:hover {
+  transform: translateY(-3px);
+  color: var(--cor-destaque);
+}
+
+.circle-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--cor-escura-base);
+  border: 2px solid var(--cor-destaque);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.circle-item:hover .circle-img {
+  background: rgba(255, 122, 122, 0.2);
+  box-shadow: 0 0 12px rgba(255, 122, 122, 0.45);
+}
+
+/* =========================================================
+   4. VITRINES E CARDS DE PRODUTOS
+   ========================================================= */
+.shelf-section {
+  margin: 36px 0;
+  scroll-margin-top: 85px; /* Faz a âncora parar exatamente abaixo do topo fixo */
+}
+
+.shelf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  color: var(--cor-creme);
+}
+
+.shelf-header a {
+  color: var(--cor-destaque);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: var(--cor-escura-base);
+  color: var(--cor-creme);
+  border: 1px solid rgba(250, 235, 215, 0.15);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cor-destaque);
+}
+
+.tag-promo {
+  align-self: flex-start;
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.product-img {
+  height: 140px;
+  background-color: antiquewhite;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(250, 235, 215, 0.5);
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.product-img img {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.product-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+/* Caixa de preços com altura fixa para alinhar todos os cards */
+.pricing-box {
+  height: 90px;
+  background: var(--cor-fundo-pagina);
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wholesale-price small {
+  color: var(--cor-destaque);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.price-row strong {
+  font-size: 18px;
+  color: var(--cor-preco);
+}
+
+.discount-badge {
+  background: var(--cor-preco);
+  color: var(--cor-escura-base);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.retail-price {
+  font-size: 12px;
+  color: rgba(250, 235, 215, 0.7);
+  margin-top: 4px;
+}
+
+/* Botão Adicionar (estilizado como link <a> para abrir o carrinho via CSS) */
+.btn-add {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-add:hover {
+  background: var(--cor-creme);
+}
+
+.btn-add:active {
+  transform: scale(0.96);
+  background: var(--cor-preco);
+}
+/* =========================================================
+   5. PAINEL LATERAL DO CARRINHO INTERATIVO (CSS PURO)
+   ========================================================= */
+.drawer-carrinho {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.drawer-carrinho:target {
+  display: block;
+}
+
+.fundo-fechar {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: block;
+}
+
+.drawer-conteudo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 370px;
+  max-width: 92vw;
+  height: 100vh;
+  background: var(--cor-escura-base);
+  color: var(--cor-creme);
+  border-left: 2px solid var(--cor-destaque);
+  display: flex;
+  flex-direction: column;
+  z-index: 2001;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.drawer-header, .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: rgba(255, 122, 122, 0.08);
+  border-bottom: 1px solid rgba(250, 235, 215, 0.15);
+}
+
+.drawer-header h3, .modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--cor-destaque);
+}
+
+.btn-fechar {
+  text-decoration: none;
+  color: var(--cor-creme);
+  background: rgba(250, 235, 215, 0.1);
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.btn-fechar:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+}
+
+/* Controle das 3 telas internas do carrinho via radio CSS */
+.carrinho-painel {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#car-vazio:checked ~ .drawer-conteudo .painel-vazio,
+#car-1-item:checked ~ .drawer-conteudo .painel-1-item,
+#car-2-itens:checked ~ .drawer-conteudo .painel-2-itens {
+  display: flex;
+}
+
+.vazio-centro {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.vazio-titulo {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--cor-creme);
+  margin: 0 0 8px 0;
+}
+
+.vazio-desc {
+  font-size: 13px;
+  color: rgba(250, 235, 215, 0.7);
+  margin: 0 0 16px 0;
+}
+
+.btn-simular {
+  background: transparent;
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-simular:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+}
+
+.barra-frete {
+  padding: 12px 18px;
+  background: var(--cor-fundo-pagina);
+  border-bottom: 1px solid rgba(250, 235, 215, 0.1);
+  font-size: 12px;
+}
+
+.barra-frete strong {
+  color: var(--cor-preco);
+}
+
+.progresso-frete {
+  height: 6px;
+  background: rgba(250, 235, 215, 0.15);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.progresso-preenchido {
+  height: 100%;
+  background: var(--cor-preco);
+  border-radius: 4px;
+}
+
+.drawer-body {
+  flex: 1;
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.carrinho-item-card {
+  display: flex;
+  gap: 12px;
+  background: var(--cor-fundo-pagina);
+  border: 1px solid rgba(250, 235, 215, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.carrinho-item-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: var(--cor-escura-base);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.carrinho-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.carrinho-item-info h4 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cor-creme);
+}
+
+.carrinho-item-unit {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--cor-preco);
+}
+
+.carrinho-item-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.qtd-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cor-escura-base);
+  border: 1px solid var(--cor-destaque);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 13px;
+}
+
+.qtd-btn {
+  color: var(--cor-destaque);
+  font-weight: bold;
+  padding: 2px 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-remover {
+  font-size: 11px;
+  color: rgba(250, 235, 215, 0.65);
+  cursor: pointer;
+}
+
+.btn-remover:hover {
+  color: var(--cor-destaque);
+  text-decoration: underline;
+}
+
+.cupom-box {
+  display: flex;
+  gap: 8px;
+}
+
+.cupom-box input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-destaque);
+  background: var(--cor-creme);
+  color: var(--cor-escura-base);
+  font-size: 12px;
+}
+
+.btn-cupom {
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cupom:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+}
+
+.drawer-footer {
+  padding: 16px 18px;
+  background: var(--cor-fundo-pagina);
+  border-top: 1px solid rgba(250, 235, 215, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(250, 235, 215, 0.8);
+}
+
+.texto-verde {
+  color: var(--cor-preco);
+  font-weight: bold;
+}
+
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(250, 235, 215, 0.15);
+}
+
+.resumo-total strong {
+  font-size: 19px;
+  color: var(--cor-preco);
+}
+
+.btn-finalizar {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-finalizar:hover {
+  background: var(--cor-creme);
+}
+
+.btn-continuar {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: var(--cor-creme);
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.btn-continuar:hover {
+  color: var(--cor-destaque);
+  opacity: 1;
+}
+
+/* =========================================================
+   6. MODAL DE LOGIN COM ABAS EM CSS PURO (:target + radio)
+   ========================================================= */
+.modal-login {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Abre o modal centralizado ao clicar em #modal-login */
+.modal-login:target {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  z-index: 1601;
+  background: var(--cor-escura-base);
+  color: var(--cor-creme);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 12px;
+  width: 390px;
+  max-width: 92vw;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--cor-creme);
+  opacity: 0.75;
+}
+
+/* Esconde os inputs de rádio que controlam as abas */
+.radio-aba {
+  display: none;
+}
+
+.login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cor-fundo-pagina);
+  border-bottom: 1px solid rgba(250, 235, 215, 0.15);
+}
+
+.tab-btn {
+  text-align: center;
+  color: var(--cor-creme);
+  padding: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+/* Destaca a aba ativa conforme o rádio marcado */
+#radio-entrar:checked ~ .login-tabs label[for="radio-entrar"],
+#radio-cadastrar:checked ~ .login-tabs label[for="radio-cadastrar"] {
+  color: var(--cor-destaque);
+  border-bottom-color: var(--cor-destaque);
+  background: rgba(255, 122, 122, 0.08);
+}
+
+.modal-form {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+/* Alterna entre o formulário de Entrar e o de Criar Conta */
+#radio-entrar:checked ~ .form-entrar,
+#radio-cadastrar:checked ~ .form-cadastrar {
+  display: flex;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-creme);
+}
+
+.campo-grupo input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-destaque);
+  background: var(--cor-creme);
+  color: var(--cor-escura-base);
+  font-size: 14px;
+}
+
+.login-opcoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.check-lembrar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.link-troca {
+  color: var(--cor-destaque);
+  cursor: pointer;
+}
+
+.link-troca:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   7. RODAPÉ E NEWSLETTER
+   ========================================================= */
+.main-footer {
+  background: var(--cor-escura-base);
+  color: var(--cor-creme);
+  margin-top: 48px;
+  border-top: 1px solid rgba(250, 235, 215, 0.15);
+}
+
+.newsletter-bar {
+  background: rgba(255, 122, 122, 0.15);
+  border-bottom: 1px solid rgba(250, 235, 215, 0.1);
+  padding: 24px 0;
+}
+
+.newsletter-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.newsletter-content h3 {
+  margin: 0;
+  color: var(--cor-creme);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input, .newsletter-form select {
+  padding: 10px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 6px;
+  background: var(--cor-creme);
+  color: var(--cor-escura-base);
+}
+
+.newsletter-form button {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  padding: 32px 16px;
+}
+
+.footer-links h4 {
+  margin-top: 0;
+  color: var(--cor-destaque);
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+  font-size: 13px;
+  line-height: 2;
+}
+/* =========================================================
+   BOTÃO "VER MAIS / VER MENOS" EXPANSÍVEL (CSS PURO)
+   ========================================================= */
+.toggle-ver-mais {
+  display: none;
+}
+
+.btn-ver-mais {
+  color: var(--cor-destaque);
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-ver-mais:hover {
+  text-decoration: underline;
+}
+
+.produto-extra,
+.btn-ver-mais .texto-menos {
+  display: none;
+}
+
+.toggle-ver-mais:checked ~ .product-grid .produto-extra {
+  display: flex;
+}
+
+.toggle-ver-mais:checked ~ .shelf-header .texto-mais {
+  display: none;
+}
+
+.toggle-ver-mais:checked ~ .shelf-header .texto-menos {
+  display: inline;
+}
+/* =========================================================
+   8. IMAGENS NOS ATALHOS CIRCULARES E BANNER DE CUPOM
+   ========================================================= */
+.circle-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.circle-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.circle-item:hover .circle-img img {
+  transform: scale(1.12);
+}
+
+/* Banner Promocional de Cupom e Frete Grátis */
+.promo-banner {
+  background: linear-gradient(135deg, var(--cor-escura-base) 0%, #3a1414 100%);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.promo-banner-texto h2 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  color: var(--cor-creme);
+}
+
+.promo-banner-texto h2 span {
+  color: var(--cor-preco);
+}
+
+.promo-banner-texto p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(250, 235, 215, 0.85);
+}
+
+.promo-banner-acao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--cor-destaque);
+}
+
+.cupom-codigo {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cor-preco);
+}
+
+.btn-copiar-cupom {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-copiar-cupom:hover {
+  background: var(--cor-creme);
+}
+
+.btn-copiar-cupom:active {
+  transform: scale(0.95);
+}
+/* =========================================================
+   9. BADGE NO MENU, AVISO DE BUSCA VAZIA E TOAST FLUTUANTE
+   ========================================================= */
+/* Bolinha contadora no ícone das 3 barrinhas */
+.menu-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--cor-preco);
+  color: var(--cor-escura-base);
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Mensagem quando a busca não encontra nenhum produto */
+.busca-vazia-box {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--cor-escura-base);
+  border: 1px solid rgba(250, 235, 215, 0.15);
+  border-radius: 12px;
+  padding: 40px 20px;
+  margin: 24px 0;
+  color: var(--cor-creme);
+}
+
+.busca-vazia-box h3 {
+  margin: 0 0 8px 0;
+  color: var(--cor-destaque);
+  font-size: 18px;
+}
+
+.busca-vazia-box p {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.btn-limpar-busca {
+  background: var(--cor-destaque);
+  color: var(--cor-escura-base);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-limpar-busca:hover {
+  background: var(--cor-creme);
+}
+
+/* Notificação flutuante (Toast) no canto inferior direito */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-msg {
+  background: var(--cor-escura-base);
+  color: var(--cor-creme);
+  border-left: 4px solid var(--cor-preco);
+  border-top: 1px solid rgba(250, 235, 215, 0.15);
+  border-right: 1px solid rgba(250, 235, 215, 0.15);
+  border-bottom: 1px solid rgba(250, 235, 215, 0.15);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  animation: toastEntrar 0.25s ease forwards;
+}
+
+.toast-msg.erro {
+  border-left-color: var(--cor-destaque);
+}
+
+@keyframes toastEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

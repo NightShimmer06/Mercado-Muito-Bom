@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Muito Bom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- Âncora invisível usada pelo CSS (:target) para fechar o Login e o Carrinho -->
+  <div id="fechar"></div>
+
+  <!-- =========================================================
+       CABEÇALHO FIXO (LOGO + BARRA DE PESQUISA + 3 BARRINHAS)
+       ========================================================= -->
+  <header id="topo">
+    <div class="topo-linha-principal">
+      <!-- Logo da empresa -->
+      <div class="logo">
+        <a href="#topo">
+          <img src="assents/img/logo.png" alt="Logo Mercado Muito Bom">
+        </a>
+      </div>
+
+      <!-- Barra de pesquisa (redireciona para a seção de ofertas ao enviar) -->
+      <form class="search-bar" action="#ofertas">
+        <input type="text" placeholder="O que você procura hoje?">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <!-- Menu suspenso das 3 barrinhas -->
+      <div class="menu">
+        <button class="botao-menu" type="button" aria-label="Abrir menu">
+          <img src="assents/img/menu.png" alt="Menu">
+        </button>
+        <div class="menu-lista">
+          <a href="#modal-login">Login</a>
+          <a href="#topo">Início</a>
+          <a href="#ofertas">Produtos</a>
+          <a href="#drawer-carrinho">Carrinho (0)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL DA LOJA
+       ========================================================= -->
+  <main class="container conteudo-principal">
+
+    <!-- Atalhos circulares que rolam suavemente até cada seção -->
+    <nav class="quick-circles" aria-label="Categorias">
+      <a href="#ofertas" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Ofertas</span>
+      </a>
+      <a href="#churrasco" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Churrasco</span>
+      </a>
+      <a href="#bebidas" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Bebidas</span>
+      </a>
+      <a href="#confeitaria" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Confeitaria</span>
+      </a>
+      <a href="#mercearia" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Mercearia</span>
+      </a>
+      <a href="#limpeza" class="circle-item">
+        <div class="circle-img"></div>
+        <span>Limpeza</span>
+      </a>
+    </nav>
+
+  
+    <!-- GRUPO 1: OFERTAS EM DESTAQUE -->
+    <section class="shelf-section" id="ofertas">
+      <input type="checkbox" id="ver-mais-ofertas" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Ofertas em Destaque</h2>
+        <label for="ver-mais-ofertas" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/chocolate.png" alt="Chocolate ao Leite"></div>
+          <h3 class="product-title">Chocolate ao Leite Barra 90g</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 6 unid.</small>
+              <div class="price-row"><strong>R$ 4,49</strong><span class="discount-badge">-6%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 4,79</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/bombom.png" alt="Caixa de Bombom"></div>
+          <h3 class="product-title">Caixa de Bombom Sortido 250g</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 3 unid.</small>
+              <div class="price-row"><strong>R$ 11,90</strong><span class="discount-badge">-10%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 13,20</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/azeite.png" alt="Azeite Extra Virgem"></div>
+          <h3 class="product-title">Azeite Extra Virgem Vidro 500ml</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 2 unid.</small>
+              <div class="price-row"><strong>R$ 34,90</strong><span class="discount-badge">-8%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 37,99</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/cafe.png" alt="Café Torrado"></div>
+          <h3 class="product-title">Café Torrado e Moído 500g</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 3 unid.</small>
+              <div class="price-row"><strong>R$ 15,90</strong><span class="discount-badge">-9%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 17,49</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Produtos extras que abrem ao clicar em "Ver mais >" -->
+        <article class="product-card produto-extra">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/acucar.png" alt="Açúcar Refinado"></div>
+          <h3 class="product-title">Açúcar Refinado 1kg</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 5 unid.</small>
+              <div class="price-row"><strong>R$ 4,19</strong><span class="discount-badge">-7%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 4,50</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/leite.png" alt="Leite Integral"></div>
+          <h3 class="product-title">Leite UHT Integral 1 Litro</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>Caixa com 12 unid.</small>
+              <div class="price-row"><strong>R$ 4,39</strong><span class="discount-badge">-10%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 4,89</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- GRUPO 2: CHURRASCO -->
+    <section class="shelf-section" id="churrasco">
+      <input type="checkbox" id="ver-mais-churrasco" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Churrasco</h2>
+        <label for="ver-mais-churrasco" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/picanha.png" alt="Picanha Bovina"></div>
+          <h3 class="product-title">Picanha Bovina Resfriada (Kg)</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 70,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/linguica.png" alt="Linguiça Toscana"></div>
+          <h3 class="product-title">Linguiça Toscana Pacote 1kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 18,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/carvao.png" alt="Carvão Vegetal"></div>
+          <h3 class="product-title">Carvão Vegetal Eucalipto 4kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 14,50</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/pao-alho.png" alt="Pão de Alho"></div>
+          <h3 class="product-title">Pão de Alho Tradicional 400g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 10,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Extras Churrasco -->
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/sal-grosso.png" alt="Sal Grosso"></div>
+          <h3 class="product-title">Sal Grosso Churrasco 1kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 3,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/farofa.png" alt="Farofa Temperada"></div>
+          <h3 class="product-title">Farofa de Mandioca Temperada 400g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 6,79</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRUPO 3: BEBIDAS & ESPUMANTES -->
+    <section class="shelf-section" id="bebidas">
+      <input type="checkbox" id="ver-mais-bebidas" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Bebidas &amp; Espumantes</h2>
+        <label for="ver-mais-bebidas" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="tag-promo">Pack</span>
+          <div class="product-img"><img src="assents/img/cerveja.png" alt="Cerveja Lata"></div>
+          <h3 class="product-title">Cerveja Puro Malte Lata 350ml</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 12 unid.</small>
+              <div class="price-row"><strong>R$ 3,89</strong><span class="discount-badge">-8%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 4,25</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/espumante.png" alt="Espumante Moscatel"></div>
+          <h3 class="product-title">Espumante Moscatel Branco 750ml</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 34,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/vinho.png" alt="Vinho Tinto"></div>
+          <h3 class="product-title">Vinho Tinto Seco Cabernet 750ml</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 29,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/refrigerante.png" alt="Refrigerante Cola"></div>
+          <h3 class="product-title">Refrigerante Cola Pet 2 Litros</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 8,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Extras Bebidas -->
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/suco-uva.png" alt="Suco de Uva Integral"></div>
+          <h3 class="product-title">Suco de Uva Integral Vidro 1,5L</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 16,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/agua-mineral.png" alt="Água Mineral"></div>
+          <h3 class="product-title">Água Mineral Sem Gás 1,5L</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 2,29</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRUPO 4: CONFEITARIA & DOCES -->
+    <section class="shelf-section" id="confeitaria">
+      <input type="checkbox" id="ver-mais-confeitaria" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Confeitaria &amp; Doces</h2>
+        <label for="ver-mais-confeitaria" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/panetone.png" alt="Panetone"></div>
+          <h3 class="product-title">Panetone Gotas Chocolate 400g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 16,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/leite-condensado.png" alt="Leite Condensado"></div>
+          <h3 class="product-title">Leite Condensado Integral 395g</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 6 unid.</small>
+              <div class="price-row"><strong>R$ 5,79</strong><span class="discount-badge">-7%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 6,25</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/creme-leite.png" alt="Creme de Leite"></div>
+          <h3 class="product-title">Creme de Leite Leve 200g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 3,29</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/biscoito.png" alt="Biscoito Recheado"></div>
+          <h3 class="product-title">Biscoito Recheado Chocolate 130g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 2,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Extras Confeitaria -->
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/achocolatado.png" alt="Achocolatado em Pó"></div>
+          <h3 class="product-title">Achocolatado em Pó Lata 400g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 7,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/granulado.png" alt="Chocolate Granulado"></div>
+          <h3 class="product-title">Chocolate Granulado Macio 150g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 4,59</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRUPO 5: MERCEARIA -->
+    <section class="shelf-section" id="mercearia">
+      <input type="checkbox" id="ver-mais-mercearia" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Mercearia</h2>
+        <label for="ver-mais-mercearia" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/arroz.png" alt="Arroz 5kg"></div>
+          <h3 class="product-title">Arroz Branco Tipo 1 Pacote 5kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 24,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/feijao.png" alt="Feijão 1kg"></div>
+          <h3 class="product-title">Feijão Carioca Tipo 1 Pacote 1kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 7,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/macarrao.png" alt="Macarrão"></div>
+          <h3 class="product-title">Macarrão Espaguete Sêmola 500g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 3,99</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/oleo.png" alt="Óleo de Soja"></div>
+          <h3 class="product-title">Óleo de Soja Refinado 900ml</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 6,29</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Extras Mercearia -->
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/molho-tomate.png" alt="Molho de Tomate"></div>
+          <h3 class="product-title">Molho de Tomate Tradicional 300g</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 1,99</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/farinha-trigo.png" alt="Farinha de Trigo"></div>
+          <h3 class="product-title">Farinha de Trigo Especial 1kg</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 4,89</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRUPO 6: LIMPEZA -->
+    <section class="shelf-section" id="limpeza">
+      <input type="checkbox" id="ver-mais-limpeza" class="toggle-ver-mais">
+
+      <div class="shelf-header">
+        <h2>Limpeza</h2>
+        <label for="ver-mais-limpeza" class="btn-ver-mais">
+          <span class="texto-mais">Ver mais &gt;</span>
+          <span class="texto-menos">Ver menos &lt;</span>
+        </label>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="tag-promo">Oferta</span>
+          <div class="product-img"><img src="assents/img/sabao-liquido.png" alt="Lava Roupas"></div>
+          <h3 class="product-title">Lava Roupas Líquido Concentrado 3L</h3>
+          <div class="pricing-box">
+            <div class="wholesale-price">
+              <small>A partir de 2 unid.</small>
+              <div class="price-row"><strong>R$ 26,50</strong><span class="discount-badge">-12%</span></div>
+            </div>
+            <div class="retail-price">ou <strong>R$ 30,10</strong> / cada</div>
+          </div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/amaciante.png" alt="Amaciante"></div>
+          <h3 class="product-title">Amaciante Concentrado Azul 1,5L</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 14,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/detergente.png" alt="Detergente"></div>
+          <h3 class="product-title">Detergente Líquido Neutro 500ml</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 2,19</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img"><img src="assents/img/papel-higienico.png" alt="Papel Higiênico"></div>
+          <h3 class="product-title">Papel Higiênico Folha Dupla 12un</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 17,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <!-- Extras Limpeza -->
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/agua-sanitaria.png" alt="Água Sanitária"></div>
+          <h3 class="product-title">Água Sanitária Tradicional 2L</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 5,49</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+
+        <article class="product-card produto-extra">
+          <div class="product-img"><img src="assents/img/desinfetante.png" alt="Desinfetante"></div>
+          <h3 class="product-title">Desinfetante Lavanda 2 Litros</h3>
+          <div class="pricing-box"><div class="price-row"><strong>R$ 6,90</strong></div></div>
+          <a href="#drawer-carrinho" class="btn-add">Adicionar</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+   <!-- =========================================================
+       PAINEL LATERAL DO CARRINHO INTERATIVO (100% CSS PURO)
+       ========================================================= -->
+  <aside class="drawer-carrinho" id="drawer-carrinho">
+    <a href="#fechar" class="fundo-fechar" aria-label="Fechar carrinho"></a>
+
+    <!-- Controles invisíveis de estado (Vazio / 1 Item / 2 Itens) -->
+    <input type="radio" name="estado-carrinho" id="car-vazio" class="radio-aba" checked>
+    <input type="radio" name="estado-carrinho" id="car-1-item" class="radio-aba">
+    <input type="radio" name="estado-carrinho" id="car-2-itens" class="radio-aba">
+
+    <div class="drawer-conteudo">
+      <!-- Cabeçalho -->
+      <div class="drawer-header">
+        <h3>Seu Carrinho</h3>
+        <a href="#fechar" class="btn-fechar" title="Fechar">X</a>
+      </div>
+
+      <!-- ESTADO 1: CARRINHO VAZIO (Ao clicar em Carrinho (0) no menu) -->
+      <div class="carrinho-painel painel-vazio">
+        <div class="drawer-body vazio-centro">
+          <p class="vazio-titulo">Seu carrinho está vazio</p>
+          <p class="vazio-desc">Adicione produtos das ofertas para montar seu pedido.</p>
+          <label for="car-1-item" class="btn-simular">Simular 1 item no carrinho</label>
+        </div>
+        <div class="drawer-footer">
+          <a href="#ofertas" class="btn-finalizar">Explorar Produtos</a>
+        </div>
+      </div>
+
+      <!-- ESTADO 2: CARRINHO COM 1 ITEM -->
+      <div class="carrinho-painel painel-1-item">
+        <div class="barra-frete">
+          <span>Falta <strong>R$ 85,51</strong> para <strong>Frete Grátis</strong></span>
+          <div class="progresso-frete"><div class="progresso-preenchido" style="width: 15%;"></div></div>
+        </div>
+
+        <div class="drawer-body">
+          <div class="carrinho-item-card">
+            <img src="assents/img/chocolate.png" alt="Chocolate" class="carrinho-item-img">
+            <div class="carrinho-item-info">
+              <h4>Chocolate ao Leite Barra 90g</h4>
+              <span class="carrinho-item-unit">R$ 4,49 / unid.</span>
+              <div class="carrinho-item-controles">
+                <div class="qtd-box">
+                  <label for="car-vazio" class="qtd-btn" title="Diminuir">-</label>
+                  <span>1</span>
+                  <label for="car-2-itens" class="qtd-btn" title="Aumentar">+</label>
+                </div>
+                <label for="car-vazio" class="btn-remover">Remover</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="cupom-box">
+            <input type="text" placeholder="Cupom de desconto">
+            <label for="car-2-itens" class="btn-cupom">Aplicar</label>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="resumo-linha"><span>Subtotal (1 item)</span><span>R$ 4,49</span></div>
+          <div class="resumo-linha"><span>Entrega</span><span class="texto-verde">Grátis acima de R$ 90</span></div>
+          <div class="resumo-total"><span>Total</span><strong>R$ 4,49</strong></div>
+          <a href="#modal-login" class="btn-finalizar">Finalizar Pedido</a>
+          <a href="#fechar" class="btn-continuar">Continuar comprando</a>
+        </div>
+      </div>
+
+      <!-- ESTADO 3: CARRINHO COM 2 ITENS -->
+      <div class="carrinho-painel painel-2-itens">
+        <div class="barra-frete">
+          <span>Falta <strong>R$ 81,02</strong> para <strong>Frete Grátis</strong></span>
+          <div class="progresso-frete"><div class="progresso-preenchido" style="width: 28%;"></div></div>
+        </div>
+
+        <div class="drawer-body">
+          <div class="carrinho-item-card">
+            <img src="assents/img/chocolate.png" alt="Chocolate" class="carrinho-item-img">
+            <div class="carrinho-item-info">
+              <h4>Chocolate ao Leite Barra 90g</h4>
+              <span class="carrinho-item-unit">R$ 4,49 / unid.</span>
+              <div class="carrinho-item-controles">
+                <div class="qtd-box">
+                  <label for="car-1-item" class="qtd-btn" title="Diminuir">-</label>
+                  <span>2</span>
+                  <span class="qtd-btn">+</span>
+                </div>
+                <label for="car-vazio" class="btn-remover">Remover</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="resumo-linha"><span>Subtotal (2 itens)</span><span>R$ 8,98</span></div>
+          <div class="resumo-linha"><span>Entrega</span><span class="texto-verde">Grátis acima de R$ 90</span></div>
+          <div class="resumo-total"><span>Total</span><strong>R$ 8,98</strong></div>
+          <a href="#modal-login" class="btn-finalizar">Finalizar Pedido</a>
+          <a href="#fechar" class="btn-continuar">Continuar comprando</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- =========================================================
+       MODAL DE LOGIN COM ABAS EM CSS PURO (:target + radio)
+       ========================================================= -->
+  <div class="modal-login" id="modal-login">
+    <a href="#fechar" class="fundo-fechar" aria-label="Fechar janela"></a>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="login-brand">
+          <span class="login-badge">Mercado Muito Bom</span>
+          <h3>Bem-vindo</h3>
+        </div>
+        <a href="#fechar" class="btn-fechar">X</a>
+      </div>
+
+      <!-- Controles de aba invisíveis em CSS puro -->
+      <input type="radio" name="aba-login" id="radio-entrar" class="radio-aba" checked>
+      <input type="radio" name="aba-login" id="radio-cadastrar" class="radio-aba">
+
+      <div class="login-tabs">
+        <label for="radio-entrar" class="tab-btn">Entrar</label>
+        <label for="radio-cadastrar" class="tab-btn">Criar Conta</label>
+      </div>
+
+      <!-- Formulário 1: Entrar -->
+      <form class="modal-form form-entrar" action="#fechar">
+        <div class="campo-grupo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="Digite sua senha" required>
+        </div>
+
+        <div class="login-opcoes">
+          <label class="check-lembrar">
+            <input type="checkbox" checked> Lembrar de mim
+          </label>
+          <label for="radio-cadastrar" class="link-troca">Criar cadastro</label>
+        </div>
+
+        <button type="submit" class="btn-finalizar">Entrar na Conta</button>
+      </form>
+
+      <!-- Formulário 2: Criar Conta -->
+      <form class="modal-form form-cadastrar" action="#fechar">
+        <div class="campo-grupo">
+          <label for="cad-nome">Nome completo</label>
+          <input type="text" id="cad-nome" placeholder="Seu nome" required>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="cad-email">E-mail</label>
+          <input type="email" id="cad-email" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="cad-senha">Criar senha</label>
+          <input type="password" id="cad-senha" placeholder="Crie uma senha" required>
+        </div>
+
+        <button type="submit" class="btn-finalizar">Cadastrar e Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RODAPÉ E NEWSLETTER
+       ========================================================= -->
+  <footer class="main-footer" id="contato">
+    <div class="newsletter-bar">
+      <div class="container newsletter-content">
+        <h3>Receba nossas promoções e novidades exclusivas</h3>
+        <form class="newsletter-form">
+          <input type="text" placeholder="Nome">
+          <input type="email" placeholder="E-mail*">
+          <select>
+            <option value="">Estado*</option>
+            <option value="SP">SP</option>
+            <option value="RJ">RJ</option>
+            <option value="MG">MG</option>
+          </select>
+          <button type="button">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-links">
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li>Fale Conosco</li>
+          <li>Dúvidas Frequentes</li>
+          <li>Política de Troca</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li>Sobre o Mercado Muito Bom</li>
+          <li>Nossas Lojas</li>
+          <li>Trabalhe Conosco</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Políticas</h4>
+        <ul>
+          <li>Política de Privacidade</li>
+          <li>Termos de Uso</li>
+          <li>Segurança</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
